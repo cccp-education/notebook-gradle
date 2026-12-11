@@ -1,10 +1,12 @@
+import org.gradle.plugin.compatibility.compatibility
+
 plugins {
     `kotlin-dsl`
-    id("com.gradle.plugin-publish") version "1.3.1"
+    id("com.gradle.plugin-publish") version "2.2.1"
 }
 
 group = "education.cccp"
-version = "0.0.1-SNAPSHOT"
+version = "0.0.1"
 
 repositories {
     mavenCentral()
@@ -22,19 +24,25 @@ dependencies {
 }
 
 gradlePlugin {
-    website = "https://github.com/cheroliv/notebook-gradle"
-    vcsUrl = "https://github.com/cheroliv/notebook-gradle.git"
+    website = "https://github.com/cccp-education/notebook-gradle"
+    vcsUrl = "https://github.com/cccp-education/notebook-gradle.git"
 
     plugins {
         create("notebookPlugin") {
             id = "education.cccp.notebook"
             displayName = "Notebook Gradle Plugin"
-            description = "Pipeline d'observabilite pour notebooks Google Colab. " +
-                "Logging automatise Colab → Sheets → GAS → GitHub → CI/CD " +
-                "avec correction IA et historique CSV modelisable."
+            description = "Observability pipeline for Google Colab notebooks. " +
+                "Automated logging Colab -> Sheets -> GAS -> GitHub -> CI/CD " +
+                "with AI correction and a modelable CSV history."
             tags = listOf("colab", "notebook", "observability", "gspread",
                 "google-sheets", "google-apps-script", "ci-cd", "fine-tuning")
             implementationClass = "com.cheroliv.notebook.NotebookLoggingPlugin"
+            compatibility {
+                features {
+                    configurationCache.set(false)
+                    isolatedProjects.set(false)
+                }
+            }
         }
     }
 }
